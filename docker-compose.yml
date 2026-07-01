@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cognibase_postgres
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: cognibase_user
+      POSTGRES_PASSWORD: cognibase_password
+      POSTGRES_DB: cognibase_db
+    volumes:
+      - cognibase_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  cognibase_postgres_data:
